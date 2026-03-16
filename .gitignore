@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints
+
+# Conda
+env/
+*.env
+
+# VS Code
+.vscode/
+
+# Data
+*.mp4
+*.wav
+*.avi
+*.jpg
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Mac
+.DS_Store

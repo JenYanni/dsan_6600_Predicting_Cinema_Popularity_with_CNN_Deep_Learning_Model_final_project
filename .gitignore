@@ -29,3 +29,17 @@ env/
 #API key
 Jen_api.json
 Jen_IMBD_API.json
+
+#datasets movies youtube links and IMDB scores metadata csv files
+Final2010.csv
+Final2011.csv
+Final2012.csv
+Final2016.csv
+Final2017.csv
+Final2018.csv
+Final2019.csv
+Final2020.csv
+Final2021.csv
+Final2023.csv
+Final2024.csv
+Final2025.csv

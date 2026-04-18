@@ -11,7 +11,7 @@ Requirements:
 Usage:
   python download_trailers.py
   python download_trailers.py --csv movies.csv --out trailers/ --quality 720
-  python download_trailers.py --dry-run        # list what would be downloaded
+  python download_trailers.py --dry-run # list what would be downloaded
 
 Outputs:
   trailers/{imdb_id}_{year}_{safe_title}.mp4   — video file

@@ -24,10 +24,10 @@ import requests
 from bs4 import BeautifulSoup
 
 # Settings
-START_DATE = "2013-11-05"
-END_DATE = "2014-02-01"
-OUTPUT_FILE = "movies_11-2013_to_02-2014.csv"
-MIN_VOTES = 10 # skip movies w/ <5/<10 TMDb votes
+START_DATE = "2021-10-30"
+END_DATE = "2021-12-31"
+OUTPUT_FILE = "movies_10-2021_to_12-2021.csv"
+MIN_VOTES = 10 # skip movies w/ <5 or <10 TMDb votes
 
 # secs between requests
 TMDB_DELAY = 0.27
@@ -222,14 +222,17 @@ for page in range(1, total_pages + 1):
             continue
 
         imdb_id = details.get("imdb_id") or ""
+
         trailer_url = pick_trailer(details.get("videos"))
         if not trailer_url:
             continue
 
         genre_list = [genre_map.get(g["id"], "") for g in details.get("genres", [])]
         genre1, genre2 = (genre_list + [None, None])[:2]
-        imdb_rating = get_imdb_rating(imdb_id)
-        time.sleep(OMDB_DELAY)
+
+        # (NEW) Franchise
+        collection = details.get("belongs_to_collection")
+        franchise_flag = 1 if collection else 0
 
         log.info(f"  {details.get('title')} ({imdb_id}) — fetching BOM...")
         opening_weekend = get_opening_weekend(imdb_id)
@@ -240,6 +243,10 @@ for page in range(1, total_pages + 1):
             continue
 
         log.info(f"    -> ${opening_weekend:,}")
+
+        imdb_rating = get_imdb_rating(imdb_id)
+        time.sleep(OMDB_DELAY)
+
         rows.append({
             "tmdb_id": stub["id"],
             "imdb_id": imdb_id,
@@ -248,6 +255,7 @@ for page in range(1, total_pages + 1):
             "release_date": details.get("release_date", ""),
             "genre1": genre1,
             "genre2": genre2,
+            "major_franchise": franchise_flag,
             "imdb_rating": imdb_rating,
             "opening_weekend_domestic": opening_weekend,
             "trailer_url": trailer_url,

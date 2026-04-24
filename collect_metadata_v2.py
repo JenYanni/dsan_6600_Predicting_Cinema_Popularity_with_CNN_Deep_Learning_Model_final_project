@@ -1,5 +1,5 @@
 """
-collect_metadata_v2.py
+collect_metadata_v2.py (FINAL)
 
 Collects US theatrical movie releases between START_DATE and END_DATE
 

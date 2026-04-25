@@ -8,7 +8,9 @@ CineNet is a multimodal deep learning model that predicts a movie's opening-week
 
 The architecture has three parallel branches — visual, audio, and metadata — fused through a cross-modal attention mechanism, a 3-stage hierarchical fusion stage, and a multi-task learning head. The visual branch combines a frozen EfficientNet-B0 backbone with a ShotTransformer over PySceneDetect-detected shots, a PacingCNN over shot-density statistics, and CLIP ViT-B/32 as a semantic fingerprinting tool. The audio branch fuses Librosa affect features, PANNs semantic audio events, and Whisper-transcribed dialogue passed through BERT. The metadata branch is an MLP over structured features (release year, IMDb rating, two genres, franchise indicator).
 
-The model is trained on approximately 2,150 official trailers of US theatrical releases between 2010 and 2025, predicting opening-weekend domestic box office as a four-class label (low / medium / high / blockbuster), split at the 25%, 50%, and 75% percentile thresholds.
+The model is trained on approximately 2,150 official trailers of US theatrical releases between 2010 and 2025, predicting opening-weekend domestic box office as a four-class label (low / medium / high / blockbuster), split at the 25%, 50%, and 75% percentile thresholds. Below is an image of the unique architecture for this model
+
+![CineNet Architecture](img/Final_Architecture_Trans.png)
 
 ## Repository structure
 

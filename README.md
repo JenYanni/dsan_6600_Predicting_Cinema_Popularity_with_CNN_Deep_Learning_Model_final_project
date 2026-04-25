@@ -14,15 +14,22 @@ The model is trained on approximately 2,150 official trailers of US theatrical r
 
 ## Repository structure
 
-- `architecture_test.ipynb` — model definition and training loop (PyTorch)
-- `collect_metadata_v2.py` — pulls movie metadata from TMDB & OMDB and scrapes opening-weekend gross from Box Office Mojo
-- `backfill_ratings_franchise.py` — fills in missing IMDb ratings and franchise flags from TMDB/OMDB
-- `trailers_api_test.ipynb` — pulls movie metadata from TMDB & OMDB
-- `box_office_class.ipynb` — turns box office revenue into quartile classification labels
-- `preprocessed/` — cached features: extracted `frames/`, CLIP embeddings (`clip/`), and affect curves/summaries (`affect/`)
-- `videos/` — raw trailer MP4s
+`data/` - folder contains all generated datasets, final combined dataset containing movie metadata, and preprocessed materials from the model. Includes the following folders:
 - `misc-metadata-outputs/`, `2013-2015/`, `2021/` — intermediate metadata CSVs
-- `retired_scripts/` — earlier versions of data-collection pipeline, kept for reference
+- `preprocessed/` — cached features: extracted `frames/`, CLIP embeddings (`clip/`), and affect curves/summaries (`affect/`)
+
+`img/` - folder contains the model architecture workflow image files.
+
+`src/` - folder contains all data collection scipts that used API to collect the movie metadata. Also contains code for our model architecture. Folder contains the following sub-folders and files:
+- `model/` :
+  - `architecture_test.ipynb` — model definition and training loop (PyTorch)
+- `data-collection/` :
+  - `collect_metadata_v2.py` — pulls movie metadata from TMDB & OMDB and scrapes opening-weekend gross from Box Office Mojo
+  - `backfill_ratings_franchise.py` — fills in missing IMDb ratings and franchise flags from TMDB/OMDB
+  - `trailers_api_test.ipynb` — pulls movie metadata from TMDB & OMDB
+  - `box_office_class.ipynb` — turns box office revenue into quartile classification labels
+  - `videos/` — raw trailer MP4s
+  - `retired_scripts/` — earlier versions of data-collection pipeline, kept for reference
 
 ## Data sources
 

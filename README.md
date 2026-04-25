@@ -19,7 +19,7 @@ The model is trained on approximately 2,150 official trailers of US theatrical r
 - `box_office_class.ipynb` — turns box office revenue into quartile classification labels
 - `preprocessed/` — cached features: extracted `frames/`, CLIP embeddings (`clip/`), and affect curves/summaries (`affect/`)
 - `videos/` — raw trailer MP4s
-- `misc-metadata-outputs/`, `2013-2015`, `2021` — intermediate metadata CSVs
+- `misc-metadata-outputs/`, `2013-2015/`, `2021/` — intermediate metadata CSVs
 - `retired_scripts/` — earlier versions of data-collection pipeline, kept for reference
 
 ## Data sources

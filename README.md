@@ -22,7 +22,10 @@ The model is trained on approximately 2,150 official trailers of US theatrical r
 
 `src/` - folder contains all data collection scipts that used API to collect the movie metadata. Also contains code for our model architecture. Folder contains the following sub-folders and files:
 - `model/` :
-  - `architecture_test.ipynb` — model definition and training loop (PyTorch)
+  - `architecture_test.ipynb` — model definition and training loop testing on 2 example movies (Wicked & Wicked: For good) 
+  - `final_audio_branch.ipynb` - model definition and embedding extractin test for the audio branch portion of our model
+  - `image_branch.py` - local .py file that was run to parallel process the image branch that output resulting embeddings to be used in Cinenet.ipynb
+  - `CineNet.ipynb` - final model definition that runs all portions of the architecture on the 2,139 official trailer datasets
 - `data-collection/` :
   - `collect_metadata_v2.py` — pulls movie metadata from TMDB & OMDB and scrapes opening-weekend gross from Box Office Mojo
   - `backfill_ratings_franchise.py` — fills in missing IMDb ratings and franchise flags from TMDB/OMDB
